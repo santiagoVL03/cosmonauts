@@ -37,17 +37,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _refresh() -> void:
-	var inventory: Inventory = null
-	if _player != null:
-		inventory = _player.inventory
+	if _player == null:
+		return
+	var inventory: Inventory = _player.inventory
 	for i: int in range(_slot_labels.size()):
-		var slot: Inventory.Slot = null
-		if inventory != null:
-			slot = inventory.get_slot(i)
+		var slot: Inventory.Slot = inventory.get_slot(i)
 		var item: ItemData = null
-		if slot != null and not slot.is_empty():
+		if not slot.is_empty():
 			item = ItemRegistry.get_item(slot.item_id)
-		if item != null and slot != null:
+		if item != null:
 			_slot_labels[i].text = "%d. %s x%d" % [i + 1, item.display_name, slot.count]
 		else:
 			_slot_labels[i].text = "%d. Vacio" % (i + 1)

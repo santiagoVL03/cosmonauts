@@ -7,12 +7,8 @@ extends Node3D
 
 
 func _ready() -> void:
-	EventBus.selected_block_changed.connect(_on_selected_block_changed)
+	EventBus.selected_block_changed.connect(_update_debug_label)
 	_update_debug_label(_player.selected_block_id)
-
-
-func _on_selected_block_changed(block_id: int) -> void:
-	_update_debug_label(block_id)
 
 
 func _update_debug_label(block_id: int) -> void:

@@ -27,10 +27,6 @@ func _init(slot_count: int = DEFAULT_SLOT_COUNT) -> void:
 		_slots.append(Slot.new())
 
 
-func get_slot_count() -> int:
-	return _slots.size()
-
-
 func get_slot(index: int) -> Slot:
 	if index < 0 or index >= _slots.size():
 		return null
@@ -70,26 +66,25 @@ func remove_item(item_id: String, amount: int) -> bool:
 	## Quita `amount` unidades del item; devuelve false si no hay suficientes.
 	if item_id.is_empty() or amount <= 0:
 		return false
-	if count_item(item_id) < amount:
+	if _count_item(item_id) < amount:
 		return false
 	var remaining: int = amount
 	for i: int in range(_slots.size() - 1, -1, -1):
 		if remaining <= 0:
 			break
 		var slot: Slot = _slots[i]
-		if slot.item_id != item_id or slot.count <= 0:
+		if slot.item_id != item_id:
 			continue
 		var removed: int = mini(slot.count, remaining)
 		slot.count -= removed
 		remaining -= removed
-		if slot.count <= 0:
-			slot.count = 0
+		if slot.count == 0:
 			slot.item_id = ""
 	changed.emit()
 	return true
 
 
-func count_item(item_id: String) -> int:
+func _count_item(item_id: String) -> int:
 	var total: int = 0
 	for slot: Slot in _slots:
 		if slot.item_id == item_id:

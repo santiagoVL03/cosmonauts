@@ -19,7 +19,7 @@ func _ready() -> void:
 	_create_styles()
 	_build_slots()
 	EventBus.inventory_changed.connect(_refresh)
-	EventBus.hotbar_selection_changed.connect(_on_hotbar_selection_changed)
+	EventBus.hotbar_selection_changed.connect(_refresh.unbind(1))
 	_refresh()
 
 
@@ -75,22 +75,16 @@ func _build_slots() -> void:
 		_count_labels.append(count_label)
 
 
-func _on_hotbar_selection_changed(_slot_index: int) -> void:
-	_refresh()
-
-
 func _refresh() -> void:
-	var inventory: Inventory = null
-	if _player != null:
-		inventory = _player.inventory
+	if _player == null:
+		return
+	var inventory: Inventory = _player.inventory
 	for i: int in range(_panels.size()):
-		var slot: Inventory.Slot = null
-		if inventory != null:
-			slot = inventory.get_slot(i)
+		var slot: Inventory.Slot = inventory.get_slot(i)
 		var item: ItemData = null
-		if slot != null and not slot.is_empty():
+		if not slot.is_empty():
 			item = ItemRegistry.get_item(slot.item_id)
-		if item != null and slot != null:
+		if item != null:
 			var block: BlockData = BlockRegistry.get_block(item.block_id)
 			_swatches[i].color = block.color if block != null else Color.WHITE
 			_name_labels[i].text = item.display_name
@@ -99,8 +93,5 @@ func _refresh() -> void:
 			_swatches[i].color = Color(0.16, 0.19, 0.24, 0.7)
 			_name_labels[i].text = "Vacio"
 			_count_labels[i].text = ""
-		var selected_index: int = -1
-		if _player != null:
-			selected_index = _player.selected_hotbar_index
-		var style: StyleBoxFlat = _selected_style if i == selected_index else _normal_style
+		var style: StyleBoxFlat = _selected_style if i == _player.selected_hotbar_index else _normal_style
 		_panels[i].add_theme_stylebox_override("panel", style)

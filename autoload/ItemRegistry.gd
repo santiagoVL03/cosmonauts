@@ -41,12 +41,3 @@ func get_item(id: String) -> ItemData:
 
 func get_item_for_block(block_id: int) -> ItemData:
 	return _items_by_block_id.get(block_id) as ItemData
-
-
-func get_all_items() -> Array[ItemData]:
-	var items: Array[ItemData] = []
-	for value: Variant in _items_by_id.values():
-		var item: ItemData = value as ItemData
-		if item != null:
-			items.append(item)
-	return items

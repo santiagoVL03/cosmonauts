@@ -47,7 +47,7 @@ func _ready() -> void:
 	_cursor.visible = false
 	_cursor.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_setup_cursor_material()
-	inventory.changed.connect(_on_inventory_changed)
+	inventory.changed.connect(_refresh_selected_block)
 
 	world_manager = get_tree().get_first_node_in_group("world_manager") as WorldManager
 	if world_manager != null:
@@ -130,17 +130,18 @@ func _select_hotbar_slot(index: int) -> void:
 	_refresh_selected_block()
 
 
-func _on_inventory_changed() -> void:
-	_refresh_selected_block()
+func _get_selected_item() -> ItemData:
+	var slot: Inventory.Slot = inventory.get_slot(selected_hotbar_index)
+	if slot == null or slot.is_empty():
+		return null
+	return ItemRegistry.get_item(slot.item_id)
 
 
 func _refresh_selected_block() -> void:
 	var new_block_id: int = WorldConstants.BLOCK_AIR
-	var slot: Inventory.Slot = inventory.get_slot(selected_hotbar_index)
-	if slot != null and not slot.is_empty():
-		var item: ItemData = ItemRegistry.get_item(slot.item_id)
-		if item != null and BlockRegistry.is_solid(item.block_id):
-			new_block_id = item.block_id
+	var item: ItemData = _get_selected_item()
+	if item != null and BlockRegistry.is_solid(item.block_id):
+		new_block_id = item.block_id
 	if new_block_id == selected_block_id:
 		return
 	selected_block_id = new_block_id
@@ -225,10 +226,8 @@ func _try_mine() -> void:
 		return
 	world_manager.set_block(_target_cell, WorldConstants.BLOCK_AIR)
 	var item: ItemData = ItemRegistry.get_item_for_block(block_id)
-	if item != null:
-		var leftover: int = inventory.add_item(item, 1)
-		if leftover == 0:
-			EventBus.inventory_changed.emit()
+	if item != null and inventory.add_item(item, 1) == 0:
+		EventBus.inventory_changed.emit()
 	EventBus.block_mined.emit(_target_cell, block_id)
 
 
@@ -237,18 +236,12 @@ func _try_place() -> void:
 		return
 	if world_manager.get_block(_target_cell) != WorldConstants.BLOCK_AIR:
 		return
-	var slot: Inventory.Slot = inventory.get_slot(selected_hotbar_index)
-	if slot == null or slot.is_empty():
-		return
-	var item: ItemData = ItemRegistry.get_item(slot.item_id)
-	if item == null:
-		return
-	var block_id: int = item.block_id
-	var data: BlockData = BlockRegistry.get_block(block_id)
-	if data == null or not data.is_solid:
+	var item: ItemData = _get_selected_item()
+	if item == null or selected_block_id == WorldConstants.BLOCK_AIR:
 		return
 	if _cell_overlaps_player(_target_cell):
 		return
+	var block_id: int = selected_block_id
 	if not inventory.remove_item(item.id, 1):
 		return
 	EventBus.inventory_changed.emit()
