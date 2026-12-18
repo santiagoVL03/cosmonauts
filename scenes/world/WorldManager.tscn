@@ -1,0 +1,26 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/world/WorldManager.gd" id="1_world"]
+
+[sub_resource type="StandardMaterial3D" id="Material_block"]
+vertex_color_use_as_albedo = true
+vertex_color_is_srgb = true
+transparency = 1
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_block"]
+material = SubResource("Material_block")
+size = Vector3(1, 1, 1)
+
+[sub_resource type="MultiMesh" id="MultiMesh_blocks"]
+transform_format = 1
+use_colors = true
+mesh = SubResource("BoxMesh_block")
+
+[node name="WorldManager" type="Node3D"]
+script = ExtResource("1_world")
+
+[node name="BlockMultimesh" type="MultiMeshInstance3D" parent="."]
+multimesh = SubResource("MultiMesh_blocks")
+
+[node name="TerrainBody" type="StaticBody3D" parent="."]

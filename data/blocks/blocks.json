@@ -35,6 +35,15 @@
       "hardness": 3.0,
       "is_solid": true,
       "is_breakable": true
+    },
+    {
+      "id": 4,
+      "key": "ship_glass",
+      "display_name": "Ship Glass",
+      "color": "#7FE3FF99",
+      "hardness": 0.6,
+      "is_solid": true,
+      "is_breakable": true
     }
   ]
 }

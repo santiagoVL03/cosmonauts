@@ -1,0 +1,82 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scenes/player/Player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="Material_suit"]
+albedo_color = Color(0.92, 0.94, 0.97, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="Material_visor"]
+albedo_color = Color(0.12, 0.85, 1, 1)
+emission_enabled = true
+emission = Color(0.12, 0.85, 1, 1)
+emission_energy_multiplier = 1.5
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="Material_pack"]
+albedo_color = Color(0.22, 0.25, 0.32, 1)
+metallic = 0.4
+roughness = 0.5
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+material = SubResource("Material_suit")
+radius = 0.32
+height = 1.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("Material_suit")
+radius = 0.25
+height = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_visor"]
+material = SubResource("Material_visor")
+radius = 0.17
+height = 0.34
+
+[sub_resource type="BoxMesh" id="BoxMesh_pack"]
+material = SubResource("Material_pack")
+size = Vector3(0.44, 0.56, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cursor"]
+size = Vector3(1.04, 1.04, 1.04)
+
+[node name="Player" type="CharacterBody3D"]
+axis_lock_linear_z = true
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape_player")
+
+[node name="Visual" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="Head" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="Visor" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(0.9, 0, 0, 0, 0.62, 0, 0, 0, 0.8, 0, 0.54, 0.2)
+mesh = SubResource("SphereMesh_visor")
+
+[node name="Backpack" type="MeshInstance3D" parent="Visual"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.36)
+mesh = SubResource("BoxMesh_pack")
+
+[node name="CursorHighlight" type="MeshInstance3D" parent="."]
+visible = false
+cast_shadow = 0
+mesh = SubResource("BoxMesh_cursor")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 20)
+projection = 1
+current = true
+size = 13.5
+far = 100.0

@@ -10,3 +10,4 @@ const BLOCK_AIR: int = 0
 const BLOCK_ASTEROID_ROCK: int = 1
 const BLOCK_IRON_ORE: int = 2
 const BLOCK_STATION_METAL: int = 3
+const BLOCK_SHIP_GLASS: int = 4
