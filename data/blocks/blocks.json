@@ -1,0 +1,40 @@
+{
+  "blocks": [
+    {
+      "id": 0,
+      "key": "air",
+      "display_name": "Air",
+      "color": "#00000000",
+      "hardness": 0.0,
+      "is_solid": false,
+      "is_breakable": false
+    },
+    {
+      "id": 1,
+      "key": "asteroid_rock",
+      "display_name": "Asteroid Rock",
+      "color": "#737380",
+      "hardness": 1.0,
+      "is_solid": true,
+      "is_breakable": true
+    },
+    {
+      "id": 2,
+      "key": "iron_ore",
+      "display_name": "Iron Ore",
+      "color": "#BF855C",
+      "hardness": 2.0,
+      "is_solid": true,
+      "is_breakable": true
+    },
+    {
+      "id": 3,
+      "key": "station_metal",
+      "display_name": "Station Metal",
+      "color": "#A6B8CC",
+      "hardness": 3.0,
+      "is_solid": true,
+      "is_breakable": true
+    }
+  ]
+}
